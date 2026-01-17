@@ -1,0 +1,10 @@
+### POST request to to create a new patient record
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "johndoe@test.com",
+  "address": "Jane Street 42, 12345 Cityville",
+  "dateOfBirth": "1985-06-15"
+}
