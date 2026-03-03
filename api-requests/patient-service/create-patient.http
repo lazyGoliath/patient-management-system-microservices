@@ -4,7 +4,7 @@ Content-Type: application/json
 
 {
   "name": "John Doe bill",
-  "email": "johndoe@test_billing.com",
+  "email": "test_email_10@test_billing.com",
   "address": "Jane Street 42, 12345 Cityville",
   "dateOfBirth": "1985-06-15"
 }
