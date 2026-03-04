@@ -58,7 +58,7 @@ public class PatientService {
         // send event to kafka topic after creating patient
         kafkaProducer.sendEvent(newPatient);
 
-        // retuen new patient details back to client in json format after converting to dto
+        // return new patient details back to client in JSON format after converting to dto
         return PatientMapper.toDto(newPatient);
     }
 

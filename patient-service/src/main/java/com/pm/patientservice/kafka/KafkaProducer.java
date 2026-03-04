@@ -28,6 +28,7 @@ public class KafkaProducer {
 
         try{
             kafkaTemplate.send("patient-event", event.toByteArray());
+            log.info("Sent patient event");
         } catch(Exception e){
             // Log the error
             log.error("Error sending PatietnCreated event : {}", e.getMessage());

@@ -3,8 +3,8 @@ POST http://localhost:4000/patients
 Content-Type: application/json
 
 {
-  "name": "John Doe bill",
-  "email": "test_email_10@test_billing.com",
+  "name": "John Kafka Analytics Test",
+  "email": "test_email_20@test_billing.com",
   "address": "Jane Street 42, 12345 Cityville",
   "dateOfBirth": "1985-06-15"
 }

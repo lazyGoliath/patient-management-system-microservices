@@ -23,9 +23,12 @@ public class KafkaConsumer {
         try {
             PatientEvent patientEvent = PatientEvent.parseFrom(event);
 
-            // perform any analytice related service here
+            // perform any analytics related service here
 
-            log.info("Received PatientEvent: [PatientId={}, PatientName={}, PatientEmail={}]", patientEvent.getId(), patientEvent.getName(), patientEvent.getEmail());
+            log.info("Received PatientEvent: [PatientId={}, PatientName={}, PatientEmail={}]",
+                    patientEvent.getId(),
+                    patientEvent.getName(),
+                    patientEvent.getEmail());
         } catch (InvalidProtocolBufferException e) {
             log.error("Error deserializing event: {}", e.getMessage());
         }
