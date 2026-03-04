@@ -1,0 +1,32 @@
+spring:
+  application:
+    name=api-gateway
+  server: port=4004
+  cloud:
+    gateway:
+          routes:
+            # EXAMPLE :
+            # REST CLIENT -> http://localhost:4004/api/patients/
+            # API GATEWAY -> http://patient-service:4000
+            # PATIENT SERVICE (SPRING BOOT APP) -> RETURN PATIENTS ARRAY
+
+            - id: patient-service-route
+              uri: http://patient-service:4000
+              predicates:
+                - Path=/api/patients/**
+              filters:
+                - stripPrefix=1
+
+#            - id: analytics-service-route
+#              uri: http://analytics-service:4002
+#              predicates:
+#                - Path=/orders/**
+
+            # REST CLIENT -> http://localhost:4004/api-docs/patients/
+            # API GATEWAY -> http://patient-service:4000/v3/api-docs
+            - id: api-docs-patient-route
+              uri: http://patient-service:4000
+              predicates:
+                  - path=/api-docs/patients
+              filters:
+                  - rewrite-path=/api-docs/patients,/v3/api-docs
